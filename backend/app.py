@@ -59,8 +59,28 @@ def get_books():
         response.headers.add('Access-Control-Allow-Headers', 'Content-Type,Authorization')
         response.headers.add('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS')
         return response
+
+    search = request.args.get('search', '').strip().lower()
+    category = request.args.get('category', '').strip().lower()
+
+    filtered_books = []
+
+    for book in books:
+        matches_search = (
+            not search or
+            search in book['title'].lower() or
+            search in book['author'].lower()
+        )
+
+        matches_category = (
+            not category or
+            book['genre'].lower() == category
+        )
+
+        if matches_search and matches_category:
+            filtered_books.append(book)
     
-    return jsonify(books)
+    return jsonify(filtered_books)
 
 @app.route('/api/books', methods=['POST'])
 def add_book():
