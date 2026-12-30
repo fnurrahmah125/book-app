@@ -92,6 +92,29 @@ Good luck, and have fun! 🚀
 
 ---
 
+# Test Implementation — Fullstack (Junior)
+
+### Backend
+- Implemented book search by title and author.
+- Implemented genre/category filtering.
+- Added GET /api/books/:id endpoint.
+- Added 404 response for books that are not found.
+
+### Frontend
+- Implemented real-time book search.
+- Implemented genre/category filtering alongside search.
+- Created a book detail page.
+- Displayed book cover, title, author, genre, pages, and rating.
+- Added an Add to Library button.
+- Implemented loading, empty, and error states.
+- Preserved search and filter state when navigating back.
+
+## How to Run and Test
+
+See the Getting Started section below for setup instructions.
+
+See the How to Test section below for feature verification steps.
+
 # Book Tracker App
 
 A full-stack web application for managing your reading list, built with Flask and React. Build for People Recruitment Test. Integration with backend only works on page Library section Browse Library. Live preview on: https://book-app.cinte.id/
@@ -158,7 +181,7 @@ cd backend
 python app.py
 ```
 
-The backend server will start on http://localhost:5000
+The backend server will start on http://localhost:5001
 
 ### Frontend Setup
 
@@ -174,6 +197,19 @@ npm run dev
 ```
 
 The frontend will be available at http://localhost:5173
+
+## How to Test
+
+1. Open the My Library page.
+2. Search books by title.
+3. Search books by author.
+4. Apply a genre filter.
+5. Combine search and genre filtering.
+6. Open a book detail page.
+7. Verify the displayed book information.
+8. Navigate back and verify search/filter state is preserved.
+9. Test loading, empty, and error states.
+10. Test an invalid book ID and verify the 404 response.
 
 ## API Documentation
 
