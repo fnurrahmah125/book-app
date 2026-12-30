@@ -58,4 +58,18 @@ api.interceptors.response.use(
   }
 );
 
+export const getBooks = async (search = "", category = "") => {
+  const response = await api.get("/api/books", {
+    params: { search, category },
+  });
+
+  return response.data;
+};
+
+export const getBookById = async (id: number) => {
+  const response = await api.get(`/api/books/${id}`);
+
+  return response.data;
+};
+
 export default api; 

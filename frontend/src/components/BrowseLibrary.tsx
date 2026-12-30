@@ -1,6 +1,6 @@
 import { Search, Filter, Star, Plus } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import api from '../services/api';
+import api, { getBooks } from '../services/api';
 import BookCard from './BookCard';
 
 // Define the Book interface
@@ -21,36 +21,30 @@ const BrowseLibrary = () => {
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [initialLoading, setInitialLoading] = useState(true);
 
   // Fetch books from the backend
   useEffect(() => {
     const fetchBooks = async () => {
       try {
         setLoading(true);
-        const response = await api.get<Book[]>('/api/books');
-        setBooks(response.data);
+        const data = await getBooks(searchTerm, selectedGenre === 'all' ? '' : selectedGenre);
+        setBooks(data);
         setError(null);
       } catch (err) {
         setError('Failed to fetch books. Please try again later.');
         console.error('Error fetching books:', err);
       } finally {
         setLoading(false);
+        setInitialLoading(false);
       }
     };
 
     fetchBooks();
-  }, []);
+  }, [searchTerm, selectedGenre]);
 
   // Get unique genres from books
   const genres = ['all', ...new Set(books.map(book => book.genre))];
-  
-  // Filter books based on search term and selected genre
-  const filteredBooks = books.filter(book => {
-    const matchesSearch = book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         book.author.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesGenre = selectedGenre === 'all' || book.genre === selectedGenre;
-    return matchesSearch && matchesGenre;
-  });
 
   // Handle adding a book to library
   const handleAddBook = async (bookId: number) => {
@@ -70,7 +64,7 @@ const BrowseLibrary = () => {
     }
   };
 
-  if (loading) {
+  if (loading && initialLoading) {
     return (
       <div className="flex items-center justify-center h-64">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
@@ -126,12 +120,12 @@ const BrowseLibrary = () => {
 
       {/* Results Count */}
       <p className="text-sm text-gray-600">
-        {filteredBooks.length} book{filteredBooks.length !== 1 ? 's' : ''} found
+        {books.length} book{books.length !== 1 ? 's' : ''} found
       </p>
 
       {/* Books Grid */}
       <div className="space-y-3">
-        {filteredBooks.map((book) => (
+        {books.map((book) => (
           <div key={book.id} className="relative">
             <BookCard book={book} variant="discover" />
             {book.status === 'want-to-read' ? (
@@ -150,7 +144,7 @@ const BrowseLibrary = () => {
         ))}
       </div>
 
-      {filteredBooks.length === 0 && (
+      {books.length === 0 && (
         <div className="text-center py-8">
           <p className="text-gray-500">No books found matching your criteria</p>
         </div>
