@@ -1,5 +1,6 @@
 import { Search, Filter, Star, Plus } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import api, { getBooks } from '../services/api';
 import BookCard from './BookCard';
 
@@ -16,8 +17,9 @@ interface Book {
 }
 
 const BrowseLibrary = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedGenre, setSelectedGenre] = useState('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchTerm = searchParams.get('search') || '';
+  const selectedGenre = searchParams.get('genre') || 'all';
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -96,7 +98,17 @@ const BrowseLibrary = () => {
           type="text"
           placeholder="Search books or authors..."
           value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
+          onChange={(e) => {
+            const params = new URLSearchParams(searchParams);
+
+            if (e.target.value) {
+              params.set('search', e.target.value);
+            } else {
+              params.delete('search');
+            }
+
+            setSearchParams(params, { replace: true });
+          }}
           className="w-full pl-10 pr-4 py-3 bg-gray-100 rounded-xl border-none focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
@@ -106,7 +118,17 @@ const BrowseLibrary = () => {
         {genres.map((genre) => (
           <button
             key={genre}
-            onClick={() => setSelectedGenre(genre)}
+            onClick={(e) => {
+                const params = new URLSearchParams(searchParams);
+
+                if (genre === 'all') {
+                  params.delete('genre');
+                } else {
+                  params.set('genre', genre);
+                }
+
+                setSearchParams(params, { replace: true });
+            }}
             className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
               selectedGenre === genre
                 ? 'bg-blue-500 text-white'

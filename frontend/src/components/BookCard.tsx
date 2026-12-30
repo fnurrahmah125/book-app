@@ -88,7 +88,12 @@ const BookCard = ({ book, variant = 'default' }: BookCardProps) => {
       >
         <div className="flex space-x-3">
           <div className="w-16 h-20 bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg flex items-center justify-center flex-shrink-0">
-            <BookOpen className="text-purple-500" size={24} />
+            <img
+              src={book.cover}
+              alt={`Cover of ${book.title}`}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="font-semibold text-gray-800 mb-1 line-clamp-2">{book.title}</h3>

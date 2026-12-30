@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Star, BookOpen } from "lucide-react";
+import { ArrowLeft, Star, Plus } from "lucide-react";
 import { getBookById } from "../services/api";
 
 interface Book {
@@ -74,7 +74,12 @@ const BookDetail = () => {
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
         <div className="flex gap-4">
           <div className="w-28 h-40 bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg flex items-center justify-center flex-shrink-0">
-            <BookOpen className="text-purple-500" size={32} />
+            <img
+              src={book.cover}
+              alt={book.title}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
           </div>
 
           <div className="flex-1 min-w-0">
@@ -99,6 +104,16 @@ const BookDetail = () => {
           <p className="text-sm text-gray-500">Pages</p>
           <p className="font-semibold text-gray-800">{book.pages} pages</p>
         </div>
+
+        <button
+          className="w-full mt-6 bg-blue-600 hover:bg-blue-700
+             text-white font-medium py-3 px-4 rounded-lg
+             flex items-center justify-center gap-2
+             transition-colors"
+        >
+          <Plus size={20} />
+          Add to Library
+        </button>
       </div>
     </div>
   );
